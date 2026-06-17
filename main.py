@@ -3,6 +3,7 @@
 import asyncio
 import logging
 import sys
+from pathlib import Path
 
 from aiogram import Bot, Dispatcher
 from aiogram.types import ErrorEvent
@@ -14,12 +15,14 @@ import handlers as hd
 
 
 def setup_logging() -> None:
+    log_dir = Path("logs")
+    log_dir.mkdir(exist_ok=True)
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
         handlers=[
             logging.StreamHandler(sys.stdout),
-            logging.FileHandler("bot.log", encoding="utf-8"),
+            logging.FileHandler(log_dir / "bot.log", encoding="utf-8"),
         ],
     )
     logging.getLogger("aiogram").setLevel(logging.WARNING)

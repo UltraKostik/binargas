@@ -16,6 +16,7 @@ router = Router()
 def file_handler_factory(callback_data: str, path: str, filename: str, caption: str):
     async def handler(callback: CallbackQuery) -> None:
         try:
+            await callback.answer("⏳ Загрузка файла...", show_alert=False)
             document = FSInputFile(path=path, filename=filename)
             await callback.message.answer_document(
                 document=document,
