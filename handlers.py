@@ -9,7 +9,7 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message, CallbackQuery
-from aiogram.exceptions import MessageNotModified
+from aiogram.exceptions import TelegramBadRequest
 
 from config import get_moderator_id
 import keyboards as kb
@@ -52,7 +52,7 @@ async def manual_handler(callback: CallbackQuery) -> None:
             reply_markup=kb.models_keyboard
         )
         await callback.answer()
-    except MessageNotModified:
+    except TelegramBadRequest:
         await callback.answer()
     except Exception as e:
         await callback.answer(f"⚠️ Произошла ошибка. Пожалуйста, попробуйте позже.")
@@ -71,7 +71,7 @@ async def contact_handler(callback: CallbackQuery, state: FSMContext) -> None:
             parse_mode="HTML"
         )
         await callback.answer()
-    except MessageNotModified:
+    except TelegramBadRequest:
         await callback.answer()
     except Exception as e:
         await callback.answer(f"⚠️ Произошла ошибка. Пожалуйста, попробуйте позже.")
@@ -127,15 +127,21 @@ async def get_info_handler(message: Message, state: FSMContext) -> None:
         
         user = message.from_user
         
+        if user.username:
+            user_display = f"@{user.username}"
+        else:
+            user_display = f'<a href="tg://user?id={user.id}">Пользователь</a>'
+        
         await message.bot.send_message(
-            chat_id = get_moderator_id(),
-            text=
-            f"📨 <b>НОВАЯ ЗАЯВКА ОТ {'@' + user.username if user.username else f'<a href=\"tg://user?id={user.id}\">Пользователь</a>'}</b>\n\n"
-            f"• ID: <code>{user.id}</code>\n"
-            f"• Контактное имя: {name}\n"
-            f"• Имя из профиля Telegram: {user.full_name or 'Не указано'}\n"
-            f"• Сообщение: {info}\n\n"
-            f"🕒 <i>{ctime()}</i>", 
+            chat_id=get_moderator_id(),
+            text=(
+                f"📨 НОВАЯ ЗАЯВКА ОТ {user_display}"
+                f"• ID: <code>{user.id}</code>\n"
+                f"• Контактное имя: {name}\n"
+                f"• Имя из профиля Telegram: {user.full_name or 'Не указано'}\n"
+                f"• Сообщение: {info}\n\n"
+                f"🕒 <i>{ctime()}</i>"
+            ),
             parse_mode="HTML",
             reply_markup=kb.moderator_keyboard
         )
