@@ -4,9 +4,10 @@
 
 <h1>BinargasBot</h1>
 
-Telegram-бот для компании «БИНАР»: руководства по эксплуатации, сертификаты и обратная связь с менеджером.
+>Telegram-бот для компании «БИНАР»: руководства по эксплуатации, сертификаты и обратная связь с менеджером.
 
 [![Сайт компании](https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-binargas.ru-007ACC?style=for-the-badge)](https://binargas.ru/)
+[![Telegram-бот](https://img.shields.io/badge/Telegram-Написать%20в%20бот-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/Binargasbot)
 
 </div>
 
