@@ -1,66 +1,81 @@
-# BinargasBot
+<div align="center">
+
+<img src="files/logo.webp" width="140" />
+
+<h1>BinargasBot</h1>
 
 Telegram-бот для компании «БИНАР»: руководства по эксплуатации, сертификаты и обратная связь с менеджером.
 
-## Функционал
+[![Сайт компании](https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-binargas.ru-007ACC?style=for-the-badge)](https://binargas.ru/)
 
-- 📖 Руководства по эксплуатации: отправка файлов (DOCX, DOC, PDF) для различных моделей газоанализаторов
-- 📄 Сертификаты: отправка официальных документов и лицензий
-- 👨‍💼 Связь с менеджером: форма обратной связи с уведомлением модератора
+</div>
 
-## Технологии
+---
 
-- Python 3.14+
-- aiogram 3.x
-- FSM (Finite State Machine)
-- python-dotenv
-- Docker
+## Возможности
 
-## Установка и запуск (через консоль)
+- Отправка руководств по эксплуатации для различных моделей газоанализаторов в форматах DOCX, DOC и PDF.
+- Отправка официальных сертификатов и лицензий.
+- Форма обратной связи с уведомлением модератора.
 
-**1. Клонировать репозиторий**
+## Установка и запуск
+
+Требуется Python 3.11+.
+
+1. Клонировать репозиторий:
 
 ```bash
 git clone https://github.com/UltraKostik/BinargasBot.git
 cd BinargasBot
 ```
 
-**2. Создать виртуальное окружение**
+2. Создать виртуальное окружение:
+
 ```bash
 python -m venv venv
 ```
 
-**3. Активировать окружение**
+3. Активировать окружение:
+
 ```bash
-source venv/bin/activate # Linux/macOS
-```
-```bash
-venv\Scripts\activate # Windows
+# Linux/macOS
+source venv/bin/activate
+
+# Windows
+venv\Scripts\activate
 ```
 
-**4. Установить зависимости**
+4. Установить зависимости:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-**5. Настроить переменные окружения**
+5. Настроить переменные окружения:
+
 ```bash
 cp .env.example .env
 ```
-Отредактировать .env, указать BOT_TOKEN и MODERATOR_ID
 
-**6. Запустить бота**
+Заполните `.env` согласно разделу «Конфигурация».
+
+6. Запустить бота:
+
 ```bash
 python main.py
 ```
 
+## Конфигурация
 
-## Разработчик
+| Переменная | Назначение |
+| --- | --- |
+| `BOT_TOKEN` | Токен Telegram-бота |
+| `MODERATOR_ID` | ID пользователя или чата для уведомлений модератора |
 
-- Telegram: [@UltraKostik](https://t.me/UltraKostik)
-- GitHub: [UltraKostik](https://github.com/UltraKostik)
-- DTF: [ladvd](https://dtf.ru/ladvd)
+## Обратная связь
+
+Сообщения об ошибках и предложения по улучшению можно направлять через [GitHub Issues](https://github.com/UltraKostik/BinargasBot/issues).
 
 ## Лицензия
 
-Проект разработан для компании «БИНАР». Все права защищены.
+Proprietary. Проект разработан для компании «БИНАР». Все права защищены. Использование, копирование и распространение без письменного разрешения правообладателя запрещены.

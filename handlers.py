@@ -1,6 +1,5 @@
 #Telegram бот БинарГаз. Разработчик @UltraKostik
 
-import os
 import re
 import logging
 from time import ctime
@@ -29,18 +28,18 @@ class Moderator(StatesGroup):
  
 @router.callback_query(F.data == "back_main")
 @router.message(F.text == "/start")
-async def start_handler(update: Message | CallbackQuery) -> None:
-        welcome_text = (
-            "Добро пожаловать в официальный бот компании «БИНАР»! 🛡️\n\n"
-            "Мы производим российские газоанализаторы для контроля горючих газов "
-            "и паров с полным циклом поддержки на территории РФ.\n\n"
-            "<b>Какая информация вас интересует? ⬇️</b>"
-        )
-        if isinstance(update, CallbackQuery):
+async def start_handler(update: Message | CallbackQuery, state: FSMContext) -> None:
+    await state.clear()
+    welcome_text = (
+        "Добро пожаловать в официальный бот компании «БИНАР»! 🛡️\n\n"
+        "Мы производим российские газоанализаторы для контроля горючих газов "
+        "и паров с полным циклом поддержки на территории РФ.\n\n"
+        "<b>Какая информация вас интересует? ⬇️</b>"
+    )
+    if isinstance(update, CallbackQuery):
+        if update.message:
             await update.message.answer(welcome_text, reply_markup=kb.main_keyboard, parse_mode="HTML")
-            await update.answer()
-        else:
-            await update.reply(welcome_text, reply_markup=kb.main_keyboard, parse_mode="HTML")
+        await update.answer()
             
               
 @router.callback_query(F.data == "manual")
@@ -97,9 +96,9 @@ async def get_name_handler(message: Message, state: FSMContext) -> None:
         await state.update_data(name=name)
         await state.set_state(UserStates.contact_info)
         await message.answer(
-        f"💬 Напишите ваш вопрос или сообщение:\n\n"
-        f"<i>Опишите что вас интересует, задайте вопрос или оставьте комментарий</i>",
-        parse_mode="HTML"
+            f"💬 Напишите ваш вопрос или сообщение:\n\n"
+            f"<i>Опишите что вас интересует, задайте вопрос или оставьте комментарий</i>",
+            parse_mode="HTML"
         )
         
         
@@ -135,7 +134,7 @@ async def get_info_handler(message: Message, state: FSMContext) -> None:
         await message.bot.send_message(
             chat_id=get_moderator_id(),
             text=(
-                f"📨 НОВАЯ ЗАЯВКА ОТ {user_display}"
+                f"📨 НОВАЯ ЗАЯВКА ОТ {user_display}\n"
                 f"• ID: <code>{user.id}</code>\n"
                 f"• Контактное имя: {name}\n"
                 f"• Имя из профиля Telegram: {user.full_name or 'Не указано'}\n"
@@ -157,22 +156,26 @@ async def get_info_handler(message: Message, state: FSMContext) -> None:
         
 @router.callback_query(F.data == "send_message_moderator")
 async def send_message_handler(callback: CallbackQuery, state: FSMContext) -> None:
-        message_text = callback.message.text
-        match = re.search(r'• ID:\s*(\d+)', message_text)
+    if not callback.message or not callback.message.text:
+        await callback.answer("❌ Сообщение недоступно")
+        return
+    
+    match = re.search(r'• ID:\s*(\d+)', callback.message.text)
         
-        if match:
-            user_id = int(match.group(1))
-            await state.update_data(reply_user_id=user_id)
-            await state.set_state(Moderator.wait)
-            await callback.message.answer(f"💬 Напишите ответ для пользователя (ID: {user_id}):")
-            await callback.answer()
-        else:
-            await callback.answer("❌ Не найден ID пользователя в сообщении")
+    if match:
+        user_id = int(match.group(1))
+        await state.update_data(reply_user_id=user_id)
+        await state.set_state(Moderator.wait)
+        await callback.message.answer(f"💬 Напишите ответ для пользователя (ID: {user_id}):")
+        await callback.answer()
+    else:
+        await callback.answer("❌ Не найден ID пользователя в сообщении")
         
 @router.message(Moderator.wait)
 async def moderator_reply_handler(message: Message, state: FSMContext) -> None:
     try:
         if message.chat.id != get_moderator_id():
+            await state.clear()
             return
         
         data = await state.get_data()
