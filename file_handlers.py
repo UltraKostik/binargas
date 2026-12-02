@@ -23,7 +23,6 @@ def file_handler_factory(callback_data: str, path: str, filename: str, caption: 
                 caption=caption,
                 reply_markup=kb.back_keyboard
             )
-            await callback.answer()
         except FileNotFoundError as e:
             await callback.answer(f"⚠️ Файл временно недоступен. Пожалуйста, попробуйте позже, либо обратитесь к менеджеру.")
             logger.error(f"[{ctime()}]. Хендлер {callback_data}. Ошибка: {type(e).__name__}: {e}")  

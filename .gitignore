@@ -1,13 +1,13 @@
 #Telegram бот БинарГаз. Разработчик @UltraKostik
 
 .env
+venv/
 .venv/
-.dockerignore
-bot.log
-*.log
 __pycache__/
 *.pyc
 *.pyo
+logs/
+*.log
 .vscode/
 .idea/
 .DS_Store
